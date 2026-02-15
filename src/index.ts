@@ -8,7 +8,11 @@ const bootstrap = async () => {
   app.use(express.json());
 
   app.get("/", async (_req, res) => {
-    const info = await emailAdapter.sendEmail();
+    const info = await emailAdapter.sendEmail(
+      "secman@bk.ru",
+      "Hello from Ethereal!",
+      "<p>This message was sent using <b>Ethereal</b>.</p>",
+    );
     console.log(info);
     res.status(200).send("Hello world!");
   });

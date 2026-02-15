@@ -33,7 +33,7 @@ export const emailAdapter = {
     console.log("Message sent: %s", info.messageId);
     console.log("Preview: %s", nodemailer.getTestMessageUrl(info));
   },
-  async sendEmail() {
+  async sendEmail(email: string, subject: string, message: string) {
     // Create a transporter
     try {
       const transporter = nodemailer.createTransport({
@@ -52,10 +52,9 @@ export const emailAdapter = {
       // Send a test message
       const info = await transporter.sendMail({
         from: `"Test App" <${config.emailAddress}>`,
-        to: "secman@bk.ru",
-        subject: "Hello from Ethereal!",
-        text: "This message was sent using Ethereal.",
-        html: "<p>This message was sent using <b>Ethereal</b>.</p>",
+        to: email,
+        subject: subject,
+        html: message,
       });
 
       console.log("Message sent: %s", info.messageId);
