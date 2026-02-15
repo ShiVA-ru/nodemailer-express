@@ -1,17 +1,20 @@
-import * as dotenv from "dotenv";
 import express from "express";
-
-dotenv.config();
+import { emailAdapter } from "./adapters/email-adapter";
+import config from "./config";
 
 const bootstrap = async () => {
   const app = express();
 
-  app.get("/", (_req, res) => {
+  app.use(express.json());
+
+  app.get("/", async (_req, res) => {
+    const info = await emailAdapter.sendEmail();
+    console.log(info);
     res.status(200).send("Hello world!");
   });
 
   // порт приложения
-  const PORT = process.env.PORT || "";
+  const PORT = config.port || "";
 
   if (process.env.VERCEL !== "1") {
     app.listen(PORT, () => {
